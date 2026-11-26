@@ -3,6 +3,9 @@
 function init(self)
 	self.node_pontuacao = gui.get_node("txt_pontuacao")
 	self.node_vidas = gui.get_node("txt_vidas")
+	self.node_gameover = gui.get_node("txt_gameover")
+	gui.set_enabled(self.node_gameover, false)
+	gui.set_visible(self.node_gameover, false)
 end
 
 function on_message(self, message_id, message, sender)
@@ -10,5 +13,8 @@ function on_message(self, message_id, message, sender)
 		gui.set_text(self.node_pontuacao, "Pontos: " .. message.valor_pontos)
 	elseif message_id == hash("atualizar_vidas") then
 		gui.set_text(self.node_vidas, "Vidas: " .. message.valor_vidas)
+	elseif message_id == hash("game_over") then
+		gui.set_enabled(self.node_gameover, true)
+		gui.set_visible(self.node_gameover, true)
 	end
 end

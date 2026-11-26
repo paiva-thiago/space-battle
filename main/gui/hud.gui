@@ -9,8 +9,8 @@ fonts {
 }
 nodes {
   position {
-    x: 103.0
-    y: 363.0
+    x: 97.0
+    y: 471.0
   }
   size {
     x: 200.0
@@ -36,6 +36,22 @@ nodes {
   font: "default"
   id: "txt_vidas"
   inherit_alpha: true
+}
+nodes {
+  position {
+    x: 474.0
+    y: 274.0
+  }
+  size {
+    x: 500.0
+    y: 100.0
+  }
+  type: TYPE_TEXT
+  text: "GAME OVER"
+  font: "always_on_top"
+  id: "txt_gameover"
+  inherit_alpha: true
+  visible: false
 }
 material: "/builtins/materials/gui.material"
 adjust_reference: ADJUST_REFERENCE_PARENT

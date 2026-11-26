@@ -11,11 +11,15 @@ function init(self)
 	self.vidas = 3
 	self.timer_pontos = 0
 	self.jogo_ativo = true
+
 	print("Jogo iniciado!")
 end
 
 function update(self, dt)
-	if not self.jogo_ativo then return end
+	if not self.jogo_ativo then 
+		msg.post("main:/Nave", hash("desativar_nave"))
+		return 
+	end
 
 	-- Timer de spawn
 	self.timer_spawn = self.timer_spawn + dt
@@ -54,6 +58,8 @@ function on_message(self, message_id, message, sender)
 		
 		if self.vidas <= 0 then
 			self.jogo_ativo = false
+			msg.post("/hud#hud", "game_over", {valor_pontos = self.pontuacao})
+			
 			print("GAME OVER! Pontuação: " .. self.pontuacao)
 		end
 	end
