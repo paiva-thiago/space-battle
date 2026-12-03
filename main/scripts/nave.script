@@ -39,13 +39,9 @@ end
 
 function on_message(self, message_id, message, sender)
 	if message_id == hash("desativar_nave") then
-		print("THIS IS THE END!!!!")
-		print("THIS IS THE END!!!!")
-		print("THIS IS THE END!!!!")
-		print("THIS IS THE END!!!!")
 		self.nave_viva = false
 		msg.post(".", "release_input_focus")
-		msg.post("#model", "disable")  -- Opcional: fazer a nave desaparecer
+		msg.post("#model", "disable")  
 	end
 end
 
