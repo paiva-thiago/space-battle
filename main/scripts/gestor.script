@@ -5,6 +5,32 @@ local RANGE_X = 4.5          -- posição X aleatória do spawn
 local RANGE_Y = 3.0          -- posição Y aleatória do spawn
 local Z_SPAWN = -25          -- posição Z de spawn (fundo)
 
+-- Implementar funcionalidade de ranking
+local SAVE_FILE = sys.get_save_file("meu_jogo", "leaderboard")
+-- Ler
+
+local function load_scores()
+	local data = sys.load(SAVE_FILE)
+	return data.scores or {}  -- Se não existir, devolve tabela vazia
+end
+
+-- Guardar
+local function save_scores(scores)
+	sys.save(SAVE_FILE, { scores = scores })
+end
+
+local function add_score(new_score, player_name)
+	local scores = load_scores()
+	table.insert(scores, { score = new_score, name = player_name })
+	-- Ordenação personalizada: por pontuação em ordem decrescente
+	table.sort(scores, function(a, b) return a.score > b.score end)
+	-- Truncar para os 10 primeiros
+	while #scores > 10 do
+		table.remove(scores)
+	end
+	save_scores(scores)
+end
+
 function init(self)
 	self.timer_spawn = 0
 	self.pontuacao = 0
@@ -63,7 +89,7 @@ function on_message(self, message_id, message, sender)
 			msg.post("/hud#hud", "game_over", {valor_pontos = self.pontuacao})
 			sound.stop("/sounds#main")
 			sound.play("/sounds#gameover")
-			
+			add_score(self.pontuacao, "ZEH")
 			print("GAME OVER! Pontuação: " .. self.pontuacao)
 		end
 	end
