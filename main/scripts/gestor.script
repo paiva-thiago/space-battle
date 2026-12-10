@@ -24,9 +24,12 @@ local function add_score(new_score, player_name)
 	table.insert(scores, { score = new_score, name = player_name })
 	-- Ordenação personalizada: por pontuação em ordem decrescente
 	table.sort(scores, function(a, b) return a.score > b.score end)
-	-- Truncar para os 10 primeiros
-	while #scores > 10 do
+	-- Truncar para os 5 primeiros
+	while #scores > 5 do
 		table.remove(scores)
+	end
+	for i, entry in ipairs(scores) do
+		print(string.format("%d. %s  %d", i, entry.name, entry.score))
 	end
 	save_scores(scores)
 end
