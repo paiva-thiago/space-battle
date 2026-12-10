@@ -136,6 +136,7 @@ embedded_instances {
   "  id: \"main\"\n"
   "  type: \"sound\"\n"
   "  data: \"sound: \\\"/main/sounds/allintopgear.ogg\\\"\\n"
+  "looping: 1\\n"
   "\"\n"
   "}\n"
   ""
